@@ -23,26 +23,26 @@ The analysis answers five questions:
 
 ## Key findings
 
-- 5,881 customers generated £17.37M between December 2009 and December 2011.
+- 5,881 customers generated $17.37M between December 2009 and December 2011.
 - **Champions are 22% of customers but 68% of revenue.**
 - **50.86% of customers have churned** (no order in the last 90 days).
-- At Risk holds 821 customers and £1.59M of past revenue. It is the first group to win back.
-- Revenue was flat year on year (£8.4M in 2010, £8.3M in 2011 up to 9 December) and peaks in November.
+- At Risk holds 821 customers and $1.59M of past revenue. It is the first group to win back.
+- Revenue was flat year on year ($8.4M in 2010, $8.3M in 2011 up to 9 December) and peaks in November.
 - The UK has 91% of customers and 83% of revenue. Churn is similar inside the UK (51%) and outside it (48%).
 - EIRE has the highest average customer value, but from only 5 customers.
 
 | Segment | Customers | Share of customers | Share of revenue | Average value | Suggested action |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Champions | 1,291 | 22.0% | 68.1% | £9,169 | Reward loyalty and give early access |
-| Loyal | 1,416 | 24.1% | 15.5% | £1,908 | Cross sell related ranges |
-| At Risk | 821 | 14.0% | 9.1% | £1,932 | Run a win back campaign first |
-| Lost | 1,524 | 25.9% | 3.8% | £429 | Use low cost email only |
-| New | 442 | 7.5% | 2.3% | £887 | Encourage a second order |
-| Needs Attention | 387 | 6.6% | 1.2% | £529 | Send a timely reminder with an offer |
+| Champions | 1,291 | 22.0% | 68.1% | $9,169 | Reward loyalty and give early access |
+| Loyal | 1,416 | 24.1% | 15.5% | $1,908 | Cross sell related ranges |
+| At Risk | 821 | 14.0% | 9.1% | $1,932 | Run a win back campaign first |
+| Lost | 1,524 | 25.9% | 3.8% | $429 | Use low cost email only |
+| New | 442 | 7.5% | 2.3% | $887 | Encourage a second order |
+| Needs Attention | 387 | 6.6% | 1.2% | $529 | Send a timely reminder with an offer |
 
 ## Data
 
-[Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) from the UCI Machine Learning Repository, donated by Daqing Chen. It covers 1 December 2009 to 9 December 2011, has 1,067,371 rows across two yearly sheets and is licensed under CC BY 4.0. Prices are in pounds sterling.
+[Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) from the UCI Machine Learning Repository, donated by Daqing Chen. It covers 1 December 2009 to 9 December 2011, has 1,067,371 rows across two yearly sheets and is licensed under CC BY 4.0. Source prices are in pounds sterling. They are shown with a $ sign in this project without currency conversion.
 
 The data files are not included in this repository. Download them from UCI.
 
@@ -148,10 +148,13 @@ IKEA_Customer_Analytics/
 
 ## Run it yourself
 
-1. Download Online Retail II and import the two sheets into SQL Server as `Year 2009-2010` and `Year 2010-2011`.
-2. Run `01_sql/sqlcombining.sql` and export `RetailCleaned` to `RetailCleaned.csv` without a header row.
-3. Run the notebook to create `EcommerceDashboardData.xlsx`.
-4. Open the `.pbip` file in Power BI Desktop, set the `DataFile` parameter to your Excel file and select Refresh.
+To only view the report, open `IKEA Customer Analytics.pdf`, or open `IKEA Customer Analytics.pbix` in Power BI Desktop. To rebuild it from the raw data:
+
+1. Unzip `online_retail_II page 1.zip` and `online_retail_II page 2.zip`.
+2. In SQL Server (SSMS), import the two CSV files as tables named `Year 2009-2010` and `Year 2010-2011`.
+3. Run `sqlcombining.sql`. Save the result of the last query (`SELECT * FROM RetailCleaned`) as `RetailCleaned.csv` without a header row.
+4. Put `RetailCleaned.csv` in the same folder as `IKEA RFM Segmentation.ipynb` and run all cells. This creates `EcommerceDashboardData.xlsx`.
+5. Open the `.pbix` file, go to **Transform data > Edit parameters**, set `DataFile` to the full path of your Excel file, then apply the changes and select **Refresh**.
 
 ## Limitations
 
