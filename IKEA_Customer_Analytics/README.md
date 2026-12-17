@@ -6,7 +6,8 @@ Which customers bring in the revenue, and which have stopped buying? An end to e
 
 > IKEA Gifting is a made up brand created for this project. It is not affiliated with IKEA. The transaction data is public and anonymised.
 
-![Home page](images/home.jpg)
+<img width="2809" height="1794" alt="home" src="https://github.com/user-attachments/assets/c8eb3d94-997b-41af-9e9b-1743d6b10fc9" />
+
 
 ## The business problem
 
@@ -96,8 +97,10 @@ Project: `03_powerbi/IKEA Customer Analytics.pbip`
 | Business Overview | Customers, revenue, churn and average value, with segment, retention and time trends in a Revenue or Customer view |
 | RFM Analysis | RFM scores, average value and churn trends in a Segment or Country view |
 
-![Business Overview page](images/business-overview.jpg)
-![RFM Analysis page](images/rfm-analysis.jpg)
+<img width="2809" height="1794" alt="business-overview" src="https://github.com/user-attachments/assets/2eafbefe-01db-4cb0-8fcc-5a28bdb59395" />
+
+<img width="2809" height="1794" alt="rfm-analysis" src="https://github.com/user-attachments/assets/eec40cfa-3472-4e87-bf3c-dcc3ac16f774" />
+
 
 ## Code highlights
 
@@ -133,14 +136,15 @@ rfm['M_Score'] = pd.qcut(rfm['Monetary'], 5, labels=[1,2,3,4,5]).astype(int)
 
 ## Repository structure
 
-```
-01_sql/        sqlcombining.sql
-02_python/     IKEA_RFM_Segmentation.ipynb
-03_powerbi/    IKEA Customer Analytics.pbip and its .Report and .SemanticModel folders
-docs/          IKEA_Gifting_BRD.docx
-images/        home.jpg, business-overview.jpg, rfm-analysis.jpg
-README.md
-```
+IKEA_Customer_Analytics/
+├── README.md
+├── online_retail_II page 1.zip
+├── online_retail_II page 2.zip
+├── sqlcombining.sql
+├── IKEA RFM Segmentation.ipynb
+├── IKEA Gifting BRD.docx
+├── IKEA Customer Analytics.pbix
+└── IKEA Customer Analytics.pdf
 
 ## Run it yourself
 
