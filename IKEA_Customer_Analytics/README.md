@@ -44,7 +44,7 @@ The analysis answers five questions:
 
 [Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) from the UCI Machine Learning Repository, donated by Daqing Chen. It covers 1 December 2009 to 9 December 2011, has 1,067,371 rows across two yearly sheets and is licensed under CC BY 4.0. Source prices are in pounds sterling. They are shown with a $ sign in this project without currency conversion.
 
-The data files are not included in this repository. Download them from UCI.
+The raw data is included as `online_retail_II page 1.zip` and `online_retail_II page 2.zip`.
 
 ## How it works
 
@@ -52,7 +52,7 @@ UCI data → SQL Server (clean) → Python (RFM) → Excel → Power BI (report)
 
 ### 1. SQL Server: combine and clean
 
-Script: `01_sql/sqlcombining.sql`
+Script: `sqlcombining.sql`
 
 - Combined both yearly tables with `UNION ALL`
 - Converted dates stored as text in two formats with `TRY_CONVERT`, and prices to decimal
@@ -61,7 +61,7 @@ Script: `01_sql/sqlcombining.sql`
 
 ### 2. Python: RFM scores and segments
 
-Notebook: `02_python/IKEA_RFM_Segmentation.ipynb`
+Notebook: `IKEA RFM Segmentation.ipynb`
 
 - Kept rows with a customer ID and a positive quantity (779,495 rows, 5,881 customers)
 - Calculated Recency, Frequency and Monetary for each customer as of 10 December 2011
@@ -82,7 +82,7 @@ Segment rules, applied in this order:
 
 ### 3. Power BI: model and report
 
-Project: `03_powerbi/IKEA Customer Analytics.pbip`
+Report: `IKEA Customer Analytics.pbix`
 
 - Star schema with a `Sales` fact table and `Customers` and `Date` dimensions
 - Power Query rebuilds Frequency, F score and Segment from distinct invoice numbers
@@ -136,6 +136,7 @@ rfm['M_Score'] = pd.qcut(rfm['Monetary'], 5, labels=[1,2,3,4,5]).astype(int)
 
 ## Repository structure
 
+```
 IKEA_Customer_Analytics/
 ├── README.md
 ├── online_retail_II page 1.zip
@@ -145,6 +146,7 @@ IKEA_Customer_Analytics/
 ├── IKEA Gifting BRD.docx
 ├── IKEA Customer Analytics.pbix
 └── IKEA Customer Analytics.pdf
+```
 
 ## Run it yourself
 
