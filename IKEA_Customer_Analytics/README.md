@@ -6,7 +6,7 @@ Which customers bring in the revenue, and which have stopped buying? An end to e
 
 > IKEA Gifting is a made up brand created for this project. It is not affiliated with IKEA. The transaction data is public and anonymised.
 
-![Home page](images/home.png)
+![Home page](images/home.jpg)
 
 ## The business problem
 
@@ -96,8 +96,8 @@ Project: `03_powerbi/IKEA Customer Analytics.pbip`
 | Business Overview | Customers, revenue, churn and average value, with segment, retention and time trends in a Revenue or Customer view |
 | RFM Analysis | RFM scores, average value and churn trends in a Segment or Country view |
 
-![Business Overview page](images/business-overview.png)
-![RFM Analysis page](images/rfm-analysis.png)
+![Business Overview page](images/business-overview.jpg)
+![RFM Analysis page](images/rfm-analysis.jpg)
 
 ## Code highlights
 
@@ -138,7 +138,7 @@ rfm['M_Score'] = pd.qcut(rfm['Monetary'], 5, labels=[1,2,3,4,5]).astype(int)
 02_python/     IKEA_RFM_Segmentation.ipynb
 03_powerbi/    IKEA Customer Analytics.pbip and its .Report and .SemanticModel folders
 docs/          IKEA_Gifting_BRD.docx
-images/        home.png, business-overview.png, rfm-analysis.png
+images/        home.jpg, business-overview.jpg, rfm-analysis.jpg
 README.md
 ```
 
